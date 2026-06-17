@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite Especial ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background:linear-gradient(135deg,#ff4e8a,#ff8fab,#ffc2d1);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+    color:white;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+    animation:pulse 1.5s infinite;
+}
+
+p{
+    font-size:1.3rem;
+    margin-bottom:30px;
+}
+
+button{
+    border:none;
+    padding:15px 30px;
+    margin:10px;
+    border-radius:50px;
+    font-size:1.2rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#sim{
+    background:#4CAF50;
+    color:white;
+}
+
+#sim:hover{
+    transform:scale(1.1);
+}
+
+#nao{
+    position:absolute;
+    background:#ff4d4d;
+    color:white;
+}
+
+.music{
+    background:#6c63ff;
+    color:white;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Convite Especial ❤️</h1>
+
+    <p>
+        Tem uma pergunta muito importante...
+        <br><br>
+        aceitaria um date super legal com uma garota legal em salvador? 😊
+  
+    </p>
+
+    <button id="sim">SIM ❤️</button>
+    
+</div>
+
+<button id="nao">NÃO 😅</button>
+
+<audio id="musica" loop>
+    <source src="George Michael - Careless Whisper (Official Video) - georgemichaelVEVO (youtube).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const nao = document.getElementById("nao");
+
+nao.addEventListener("mouseover", () => {
+    const largura = window.innerWidth - nao.offsetWidth;
+    const altura = window.innerHeight - nao.offsetHeight;
+
+    nao.style.left = Math.random() * largura + "px";
+    nao.style.top = Math.random() * altura + "px";
+}
+
+const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+if (celular) {
+
+    nao.addEventListener("click", () => {
+         const frases = [
+        "❌ Essa opção não existe.",
+        "🤔 Tem certeza que clicou no botão certo?",
+        "😅 Acho que você queria clicar em SIM.",
+        "❤️ Vamos tentar novamente?",
+        "🚫 Opção temporariamente indisponível."
+    ];
+    });
+
+} else {
+
+    nao.addEventListener("mouseover", moverBotao);
+
+}
+</script>
+
+document.getElementById("sim").addEventListener("click", () => {
+   
+    
+         const musica = document.getElementById("musica");
+    musica.play();
+
+    setTimeout(() => {
+        window.location.href = "voce aceitou.html";
+    }, 2000);
+
+});
+
+function tocarMusica(){
+    document.getElementById("musica").play();
+}
+
+function criarCoracao(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25+15)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>

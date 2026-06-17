@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Escolha a Data ❤️</title>
+
+<style>
+body{
+    background: linear-gradient(135deg,#ff4e8a,#ff8fab);
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+    padding-top:50px;
+}
+
+.container{
+    background:rgba(255,255,255,0.15);
+    width:500px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+}
+
+input, select{
+    padding:10px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    width:250px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="George Michael - Careless Whisper (Official Video) - georgemichaelVEVO (youtube).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+    <h1>❤️ então voce aceitou?!❤️</h1>
+<img src="imagem1.png"
+     alt="Foto especial"
+     width="300"
+     style="border-radius:20px; margin:20px;">
+    <p>Agora escolha o dia:</p>
+
+    <input type="date">
+
+    <br>
+
+    <p>O que prefere?</p>
+
+    <select>
+        <option>Museus </option>
+        <option>☕ Café</option>
+        <option>🎬 Cinema</option>
+        <option>🌳 Parque</option>
+        <option>Uma prainha e depois Por do sol</option>
+        <option>você escolhe!no caso eu yasmin escolho e tento ser criativa</option>
+    </select>
+
+    <br><br>
+
+    <button onclick="confirmar()">Confirmar</button>
+
+</div>
+
+<script>
+function confirmar(){
+   setTimeout(() => {
+        window.location.href = "perfeito.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
